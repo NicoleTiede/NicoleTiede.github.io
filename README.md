@@ -71,7 +71,7 @@ Danach <http://localhost:8000> im Browser öffnen.
 
 ## Aushang, Handzettel und Bild fürs Handy
 
-Die PDFs und die Bilder fürs Handy (`Zumba-mit-Nicole-Status-9x16-hell.jpg` und `-dunkel.jpg`, 1080 × 1920 Pixel) in `docs/material/`
+Die PDFs und das Bild fürs Handy (`Zumba-mit-Nicole-Status-9x16-hell.jpg`, 1080 × 1920 Pixel; der Name bleibt, damit geteilte Links gültig bleiben) in `docs/material/`
 werden außerhalb dieses Repositorys erzeugt. Eine neue Fassung ersetzt die Datei
 mit demselben Namen, damit Links und QR-Codes gültig bleiben. Danach die Vorschaubilder
 `docs/assets/img/thumb-*.jpg`, `vorschau-aushang.jpg` und `og-zumba-handy-hell.jpg` (unter 300 KB halten, sonst zeigt WhatsApp kein Vorschaubild) erneuern und in `material.html` Größe und Stand prüfen.
