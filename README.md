@@ -11,7 +11,7 @@ docs/                  wird von GitHub Pages veröffentlicht
   index.html           Startseite
   impressum.html
   datenschutz.html
-  material.html        Aushang, Handzettel und Foto zum Herunterladen (verlinkt in der Fußzeile)
+  material.html        Aushang, Handzettel, Bild fürs Handy und Foto zum Herunterladen (verlinkt in der Fußzeile)
   404.html             erscheint bei unbekannten Adressen
   robots.txt
   sitemap.xml
@@ -20,8 +20,9 @@ docs/                  wird von GitHub Pages veröffentlicht
     css/style.css      Gestaltung; Farben stehen als Variablen am Dateianfang
     js/theme.js        Umschalter hell/dunkel
     js/video.js        lädt das YouTube-Video erst beim Klick; Video und Startsekunde stehen in index.html (data-video, data-start)
+    js/teilen.js       zeigt auf material.html den Button „Teilen“ für das Bild fürs Handy, wenn das Gerät Dateien teilen kann
     img/               Bilder, darunter thumb-*.jpg (Vorschauen in material.html) und vorschau-aushang.jpg (Bild für geteilte Links)
-  material/            die PDFs und das Foto, die material.html anbietet
+  material/            die PDFs, das Bild fürs Handy und das Foto, die material.html anbietet
 ```
 
 Alles außerhalb von `docs/` wird nicht veröffentlicht.
@@ -67,9 +68,10 @@ Danach <http://localhost:8000> im Browser öffnen.
 - Farben für hell und dunkel: Variablen am Anfang von `docs/assets/css/style.css`
 - Bilder: `docs/assets/img/`. Vor dem Hochladen Standortdaten entfernen und auf höchstens 1200 px Breite verkleinern.
 
-## Aushang und Handzettel
+## Aushang, Handzettel und Bild fürs Handy
 
-Die PDFs in `docs/material/` werden außerhalb dieses Repositorys erzeugt. Eine neue Fassung ersetzt die Datei
+Die PDFs und das Bild fürs Handy (`Zumba-mit-Nicole-Status-9x16.jpg`, 1080 × 1920 Pixel) in `docs/material/`
+werden außerhalb dieses Repositorys erzeugt. Eine neue Fassung ersetzt die Datei
 mit demselben Namen, damit Links und QR-Codes gültig bleiben. Danach die Vorschaubilder
 `docs/assets/img/thumb-*.jpg` und `vorschau-aushang.jpg` erneuern und in `material.html` Größe und Stand prüfen.
 
