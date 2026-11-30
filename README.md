@@ -21,7 +21,8 @@ docs/                  wird von GitHub Pages veröffentlicht
     js/theme.js        Umschalter hell/dunkel
     js/video.js        lädt das YouTube-Video erst beim Klick; Video und Startsekunde stehen in index.html (data-video, data-start)
     js/teilen.js       zeigt auf material.html je Bild fürs Handy den Button „Teilen“, wenn das Gerät Dateien teilen kann
-    img/               Bilder, darunter thumb-*.jpg (Vorschauen in material.html) und vorschau-aushang.jpg (Bild für geteilte Links)
+    img/               Bilder, darunter thumb-*.jpg (Vorschauen in material.html) und die Bilder für geteilte Links:
+                       og-zumba-handy-hell.jpg (Startseite, helles Bild fürs Handy) und vorschau-aushang.jpg (Materialseite)
   material/            die PDFs, die Bilder fürs Handy und das Foto, die material.html anbietet
 ```
 
@@ -73,7 +74,7 @@ Danach <http://localhost:8000> im Browser öffnen.
 Die PDFs und die Bilder fürs Handy (`Zumba-mit-Nicole-Status-9x16-hell.jpg` und `-dunkel.jpg`, 1080 × 1920 Pixel) in `docs/material/`
 werden außerhalb dieses Repositorys erzeugt. Eine neue Fassung ersetzt die Datei
 mit demselben Namen, damit Links und QR-Codes gültig bleiben. Danach die Vorschaubilder
-`docs/assets/img/thumb-*.jpg` und `vorschau-aushang.jpg` erneuern und in `material.html` Größe und Stand prüfen.
+`docs/assets/img/thumb-*.jpg`, `vorschau-aushang.jpg` und `og-zumba-handy-hell.jpg` (unter 300 KB halten, sonst zeigt WhatsApp kein Vorschaubild) erneuern und in `material.html` Größe und Stand prüfen.
 
 ## Version
 
