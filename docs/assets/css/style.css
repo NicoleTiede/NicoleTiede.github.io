@@ -327,23 +327,12 @@ address a:hover {
   object-fit: cover;
 }
 
-/* hell: quadratisches Porträt, läuft unten in den Hintergrund aus */
-.hero__media .theme-light {
+/* quadratisches helles Porträt in beiden Darstellungen, läuft unten in den Hintergrund aus */
+.hero__media .hero__photo {
   aspect-ratio: 1 / 1;
   height: auto;
   -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 94%);
   mask-image: linear-gradient(to bottom, #000 58%, transparent 94%);
-}
-
-/* dunkel: hohes Porträt, läuft unten ins Schwarz aus */
-:root[data-theme="dark"] .hero__media {
-  height: min(60vh, 500px);
-}
-
-.hero__media .theme-dark {
-  object-position: 50% 14%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 52%, transparent 98%);
 }
 
 .hero__text {
@@ -353,8 +342,15 @@ address a:hover {
   padding-bottom: 64px;
 }
 
+/* dunkel: dasselbe helle Foto, aber ohne weichen Auslauf. Ein hellgrauer Fotogrund, der ins Schwarz
+   ausläuft, wirkt wie ein verschwommener Leuchtkasten; deshalb klare Kante, der Text beginnt darunter. */
+:root[data-theme="dark"] .hero__media .hero__photo {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 :root[data-theme="dark"] .hero__text {
-  margin-top: -104px;
+  margin-top: 28px;
 }
 
 .eyebrow {
@@ -1365,7 +1361,7 @@ address a:hover {
     margin: 0 auto;
   }
 
-  .hero__media .theme-light {
+  .hero__media .hero__photo {
     -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 94%),
       linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
     -webkit-mask-composite: source-in;
@@ -1374,13 +1370,12 @@ address a:hover {
     mask-composite: intersect;
   }
 
-  .hero__media .theme-dark {
-    -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 98%),
-      linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, #000 52%, transparent 98%),
-      linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
-    mask-composite: intersect;
+  :root[data-theme="dark"] .hero__media {
+    margin-top: 24px;
+  }
+
+  :root[data-theme="dark"] .hero__media .hero__photo {
+    border-radius: var(--radius);
   }
 }
 
@@ -1460,8 +1455,7 @@ address a:hover {
     min-height: min(88vh, 800px);
   }
 
-  .hero__text,
-  :root[data-theme="dark"] .hero__text {
+  .hero__text {
     margin-top: 0;
     padding: 72px 0;
   }
@@ -1474,14 +1468,14 @@ address a:hover {
     font-size: clamp(2.4rem, 4.6vw, 4.1rem);
   }
 
-  /* hell: Porträt steht auf der Unterkante, oben und seitlich weich auslaufend */
+  /* Porträt steht auf der Unterkante, oben und seitlich weich auslaufend */
   .hero__media {
     order: 2;
     align-self: end;
     margin: 0 calc(var(--gutter) * -1) 0 -18%;
   }
 
-  .hero__media .theme-light {
+  .hero__media .hero__photo {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%),
       linear-gradient(to right, transparent 0, #000 16%, #000 90%, transparent 100%);
     -webkit-mask-composite: source-in;
@@ -1490,27 +1484,18 @@ address a:hover {
     mask-composite: intersect;
   }
 
-  /* dunkel: hohes Porträt über die ganze Höhe, unten und seitlich ins Schwarz */
-  :root[data-theme="dark"] .hero__inner {
-    grid-template-columns: 1.15fr 0.85fr;
-    min-height: min(90vh, 840px);
-  }
-
+  /* dunkel: Foto mit runden Ecken mittig neben dem Text, nicht auf der Unterkante */
   :root[data-theme="dark"] .hero__media {
-    align-self: stretch;
-    height: auto;
-    min-height: min(90vh, 840px);
-    margin: 0 calc(var(--gutter) * -1) 0 0;
+    align-self: center;
+    margin: 40px 0;
   }
 
-  .hero__media .theme-dark {
-    object-position: 50% 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%),
-      linear-gradient(to right, transparent 0, #000 12%, #000 86%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%),
-      linear-gradient(to right, transparent 0, #000 12%, #000 86%, transparent 100%);
-    mask-composite: intersect;
+  :root[data-theme="dark"] .hero__media .hero__photo {
+    border-radius: var(--radius);
+  }
+
+  :root[data-theme="dark"] .hero__text {
+    margin-top: 0;
   }
 }
 
@@ -1557,16 +1542,14 @@ address a:hover {
   }
 
   /* Hero: Buttons rücken direkt unter die Überschrift, der Rest folgt darunter */
-  .hero__inner,
-  :root[data-theme="dark"] .hero__inner {
+  .hero__inner {
     grid-template-columns: 1.25fr 0.75fr;
     align-items: start;
     gap: 16px;
     min-height: 0;
   }
 
-  .hero__text,
-  :root[data-theme="dark"] .hero__text {
+  .hero__text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1623,14 +1606,13 @@ address a:hover {
   }
 
   /* Porträt oben anschlagen, damit das Gesicht ohne Scrollen zu sehen ist */
-  .hero__media,
-  :root[data-theme="dark"] .hero__media {
+  .hero__media {
     align-self: start;
     min-height: 0;
     margin: 0 calc(var(--gutter) * -1) 0 -10%;
   }
 
-  .hero__media .theme-light {
+  .hero__media .hero__photo {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 74%, transparent 100%),
       linear-gradient(to right, transparent 0, #000 16%, #000 90%, transparent 100%);
     -webkit-mask-composite: source-in;
@@ -1640,12 +1622,8 @@ address a:hover {
   }
 
   :root[data-theme="dark"] .hero__media {
-    height: calc(100vh - 48px);
-    max-height: 420px;
-  }
-
-  .hero__media .theme-dark {
-    object-position: 50% 6%;
+    align-self: start;
+    margin: 16px 0 0;
   }
 
   .section {
