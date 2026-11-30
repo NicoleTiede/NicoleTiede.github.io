@@ -265,6 +265,12 @@ address a:hover {
   padding: 12px 24px;
   border: 2px solid var(--ink);
   border-radius: 999px;
+  /* gleiche Grundlage für <a> und <button>: kein Hintergrund und keine Schrift vom Browser */
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: 0.07em;
@@ -294,6 +300,11 @@ address a:hover {
   min-height: 40px;
   padding: 6px 14px;
   font-size: 0.78rem;
+}
+
+/* „hidden“ gilt auch für Buttons, die sonst inline-flex sind (z. B. „Teilen“, das nur mit Teilen-Funktion erscheint) */
+.btn[hidden] {
+  display: none;
 }
 
 /* Textpfeil im Button, z. B. „Kurse ansehen ↓“ – Buttons tragen keine Emojis */
@@ -1202,6 +1213,14 @@ address a:hover {
   border-radius: 8px;
 }
 
+/* Bild fürs Handy: hochkant 9:16 wie ein Handybildschirm */
+.thumb .screen {
+  width: 54px;
+  height: 96px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
 .item-title {
   display: block;
   font-size: 1.1rem;
@@ -1233,6 +1252,10 @@ address a:hover {
   padding-right: 0;
   text-align: right;
   white-space: nowrap;
+}
+
+.downloads .action .btn + .btn {
+  margin-left: 8px;
 }
 
 /* Schmal: jede Zeile als kleiner Block, Vorschau links, Text, Format und Button rechts daneben */
@@ -1283,6 +1306,11 @@ address a:hover {
 
   .thumb .photo-thumb {
     width: 84px;
+    height: 84px;
+  }
+
+  .thumb .screen {
+    width: 47px;
     height: 84px;
   }
 
