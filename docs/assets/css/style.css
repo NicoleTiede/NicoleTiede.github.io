@@ -136,15 +136,6 @@ h2 sup {
 
 /* ---------- Entwurfshinweise (vor Veröffentlichung entfernen) ---------- */
 
-.draftbar {
-  background: #ffd23f;
-  color: #1a1400;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-align: center;
-  padding: 6px var(--gutter);
-}
-
 .todo {
   color: var(--todo);
   outline: 2px dashed var(--todo);
